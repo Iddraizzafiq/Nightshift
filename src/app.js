@@ -24,7 +24,7 @@ const links={overview:'Overview',files:'Case files',events:'Event explorer',find
 const verdicts={escalate:'Escalate for investigation',verify:'Verify with the owner',close:'Close as routine'};
 const prefix='nightshift.v2.';
 let memory={},volatile=false,noticeTimer,custom=null,timer,step=0,rate=1;
-function read(key){try{return JSON.parse(localStorage.getItem(prefix+key))??memory[key]}catch{return memory[key]}}
+function read(key){if(Object.hasOwn(memory,key))return memory[key];try{return JSON.parse(localStorage.getItem(prefix+key))??memory[key]}catch{return memory[key]}}
 function write(key,v){memory[key]=v;try{localStorage.setItem(prefix+key,JSON.stringify(v))}catch{volatile=true}}
 let page='overview',cur,rows,alerts,work,query='',status='',subset=null,limit=50;
 function save(){if(cur.key!=='custom'){write(cur.key,work);if(volatile)toast('Storage unavailable. This session only.')}else custom.work=work}
@@ -86,8 +86,8 @@ function chart(){
  return `<section class="card chart"><div class="row"><h2>Login activity</h2><div class="legend"><span class="accepted">Accepted</span><span class="denied">Denied</span></div></div>
  <div class="plot"><svg viewBox="0 0 960 150" preserveAspectRatio="none" aria-hidden="true">${[11,79,148].map(y=>`<path d="M0 ${y}H960" stroke="#32343f" stroke-dasharray="5 5"/>`).join('')}${series}</svg>
  <span class="max">${max}</span><span class="zero">0</span><div class="targets">${groups.map((b,i)=>button('time:'+b.time,`<span>${E.clock(b.time)} UTC<br>${b.accepted} accepted<br>${b.denied} denied</span>`,'point',`Filter ${E.clock(b.time)}, ${b.accepted} accepted and ${b.denied} denied`)).join('')}</div></div>
- <div class="ticks">${groups.filter((b,i)=>i%Math.max(1,Math.ceil((groups.length-1)/4))===0||i===groups.length-1).map(b=>`<span>${E.clock(b.time)}</span>`).join('')}</div>
- <div class="chartFoot">${size} min intervals · UTC ${button('go:replay',icon('replay',13)+'Replay','link')}</div></section>`;
+ <div class="ticks">${groups.map((b,i)=>i%Math.max(1,Math.ceil(groups.length/5))===0?`<span style="left:${(i+.5)*100/groups.length}%">${E.clock(b.time)}</span>`:"").join("")}</div>
+ <div class="chartFoot">${size} min bins · UTC ${button('go:replay',icon('replay',13)+'Replay','link')}</div></section>`;
 }
 function findingPanel(small){
  return `<section class="card findingsPanel"><div class="row"><h2>Findings <em>${alerts.length}</em></h2>${small?button('go:findings','View all '+icon('right',14),'link'):''}</div>
