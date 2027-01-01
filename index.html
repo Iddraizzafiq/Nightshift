@@ -1,105 +1,17 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101311">
-  <meta name="description" content="An offline terminal for investigating fictional login logs. Follow a finding back to its original records.">
-  <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="styles.css">
-  <title>Nightshift · Login log console</title>
-  <script defer src="src/cases.js"></script>
-  <script defer src="src/engine.js"></script>
-  <script defer src="src/app.js"></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101116">
+<title>Nightshift · Investigation console</title>
+<link rel="icon" href="./assets/signal.svg"><link rel="stylesheet" href="./styles.css">
+<script defer src="./src/cases.js"></script>
+<script defer src="./src/engine.js"></script>
+<script defer src="./src/scenarios.js"></script>
+<script defer src="./src/tools.js"></script>
+<script defer src="./src/app.js"></script>
 </head>
 <body>
-  <header class="mast">
-    <div class="mast-inner">
-      <div class="wordmark"><span class="moon" aria-hidden="true"></span>nightshift</div>
-      <span class="mast-purpose">Log console</span>
-      <div class="mast-tools">
-        <span class="offline"><span aria-hidden="true"></span> Offline</span>
-        <button type="button" id="help-button" class="quiet-button">Commands <kbd>?</kbd></button>
-      </div>
-    </div>
-  </header>
-
-  <main>
-    <noscript>Enable JavaScript to open the local case files.</noscript>
-    <section class="case-head" aria-labelledby="case-title">
-      <div>
-        <div class="case-path"><span id="case-code">NS-01</span><span class="path-slash">/</span>SAMPLE AUTH LOG</div>
-        <h1 id="case-title">After midnight</h1>
-        <p id="case-brief" class="brief"></p>
-      </div>
-      <label class="case-picker"><span>Case file</span>
-        <select id="case-select"></select>
-      </label>
-    </section>
-
-    <section class="panel trace" aria-labelledby="trace-title">
-      <div class="trace-head">
-        <div class="panel-heading">
-          <span class="signal-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-          <h2 id="trace-title">Activity trace</h2>
-        </div>
-        <div class="legend">
-          <span><i class="swatch accept"></i>Accepted <b id="accepted-count"></b></span>
-          <span><i class="swatch deny"></i>Denied <b id="denied-count"></b></span>
-        </div>
-      </div>
-      <p class="sr-only" id="trace-hint">Select a minute to show its events in the log. Each bar shows the number of accepted and denied sign-ins.</p>
-      <div class="plot-wrap">
-        <div class="y-axis" aria-hidden="true"><span id="y-max"></span><span>0</span></div>
-        <div class="plot" id="chart" role="group" aria-label="Events per minute" aria-describedby="trace-hint"></div>
-      </div>
-      <div class="axis-footer"><span id="axis-start"></span><span class="axis-unit" id="trace-date"></span><span id="axis-end"></span></div>
-    </section>
-
-    <section aria-label="Command console" class="command-box">
-      <form id="command-form" autocomplete="off">
-        <label for="command" class="prompt">nightshift<span> ~ $</span></label>
-        <input id="command" type="text" placeholder="Type a command, or try help" spellcheck="false" autocapitalize="none" aria-label="Console command">
-        <button class="run" type="submit">Run <span aria-hidden="true">↵</span></button>
-      </form>
-      <div id="reply" class="reply" role="status" aria-live="polite" hidden></div>
-    </section>
-
-    <div class="workspace-grid">
-      <section class="panel ledger" aria-labelledby="log-title">
-        <div class="ledger-head">
-          <div class="panel-heading"><h2 id="log-title">Event log</h2><span id="event-count" class="count"></span></div>
-          <div class="segments" aria-label="Filter by result" role="group">
-            <button type="button" data-status="all">All</button>
-            <button type="button" data-status="accepted">Accepted</button>
-            <button type="button" data-status="denied">Denied</button>
-          </div>
-        </div>
-        <div class="active-filter" id="active-filter" hidden>
-          <span id="filter-label"></span><button id="reset-filter" type="button" aria-label="Clear filter">Clear ×</button>
-        </div>
-        <div class="table-scroll" id="table-scroll" role="region" aria-label="Scrollable event log" tabindex="0">
-          <table>
-            <thead><tr><th scope="col">ID</th><th scope="col">Time <span>UTC</span></th><th scope="col">Account</th><th scope="col">Source IP</th><th scope="col">Host</th><th scope="col">Result</th></tr></thead>
-            <tbody id="event-body"></tbody>
-          </table>
-        </div>
-        <p class="empty-log" id="empty-log" hidden>No events match this filter.</p>
-        <div class="panel-foot"><span id="log-summary"></span><span>Select an ID to inspect</span></div>
-      </section>
-      <aside class="panel findings" aria-labelledby="findings-title">
-        <div class="findings-head">
-          <div class="panel-heading"><h2 id="findings-title">Findings</h2><span id="finding-count" class="count"></span></div>
-        </div>
-        <div id="findings-list"></div>
-      </aside>
-    </div>
-  </main>
-
-  <dialog id="details" aria-labelledby="dialog-title">
-    <div class="dialog-head"><span class="dialog-kicker" id="dialog-kicker"></span><button id="close-dialog" type="button" class="quiet-button" aria-label="Close dialog">Close <kbd>Esc</kbd></button></div>
-    <h2 id="dialog-title"></h2>
-    <div id="dialog-body"></div>
-  </dialog>
-</body>
-</html>
+<noscript>Enable JavaScript to investigate the sample cases.</noscript>
+<div id="shell"></div><dialog id="modal"></dialog><div id="toast" role="status"></div>
+</body></html>
